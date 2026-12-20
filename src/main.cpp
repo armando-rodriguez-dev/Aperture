@@ -4,6 +4,7 @@
 #include <filesystem>
 
 #include "commands/InitCommand.h"
+#include "commands/AddCommand.h"
 
 bool isValidCommand(const std::string &input, const std::array<std::string, 8> &command);
 std::filesystem::path returnProjectRootFolderPath();
@@ -66,6 +67,8 @@ int main(int argc, char *argv[]) {
 
         std::cout << "Reinitialized existing Aperture repository in " << currentPath << "\n";
         return 0;
+    }else if(command == "add") {
+
     }
 
     return 0;
