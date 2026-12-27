@@ -35,9 +35,11 @@ class Blobs {
 
     public:
         Blobs(); //constructor
+
         void compressFile(std::filesystem::path targetFile);
-        std::string returnFileHash(std::filesystem::path targeFile);
+        std::string returnBlobHash() const;
 };
+
 
 class Trees {
     private:
@@ -46,8 +48,9 @@ class Trees {
 
     public:
         Trees(); //constructor
-        std::string returnTreeHash(std::filesystem::path targetFolder);
+        std::string returnUniqueTreeHash() const;
 };
+
 
 class Commits {
     private:
@@ -59,6 +62,12 @@ class Commits {
     
     public:
         Commits(); //constructor
+
+        std::string returnCommitHash() const;
+        std::string returnParentCommitHash() const;
+        std::string returnRootTreeHash() const;
+        std::string returnCommitMessage() const;
 };
+
 
 #endif

@@ -3,17 +3,19 @@
 
 #include <filesystem>
 
+namespace fs = std::filesystem;
+
 bool doesApertureFolderExist();
 
-bool doesFileExistInCurrentDirectory(const std::filesystem::path &currentPath, const std::filesystem::path &fileName);
+bool doesFileExistInCurrentDirectory(const fs::path &currentPath, const fs::path &fileName);
 
-bool doesFolderExistInCurrentDirectory(const std::filesystem::path &currentPath, const std::filesystem::path &folderName);
+bool doesFolderExistInCurrentDirectory(const fs::path &currentPath, const fs::path &folderName);
 
-bool isCurrentApertureFolderValid(const std::filesystem::path &currentPath);
+bool isCurrentApertureFolderValid(const fs::path &currentPath);
 
-void createApertureDirectory(const std::filesystem::path &currentWorkingDirectory);
+void createApertureDirectory(const fs::path &currentWorkingDirectory);
 
-void reinitializeApertureDirectory(const std::filesystem::path &currentWorkingDirectory);
+void reinitializeApertureDirectory(const fs::path &currentWorkingDirectory);
 
 /**
     ├── COMMIT_EDITMSG       (file)

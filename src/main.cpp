@@ -4,10 +4,12 @@
 #include <filesystem>
 
 #include "commands/InitCommand.h"
-#include "commands/AddCommand.h"
 
+namespace fs = std::filesystem;
+
+//Function Prototypes
 bool isValidCommand(const std::string &input, const std::array<std::string, 8> &command);
-std::filesystem::path returnProjectRootFolderPath();
+fs::path returnProjectRootFolderPath();
 
 const std::array<std::string, 8> COMMANDS = {
     "init",
@@ -51,7 +53,7 @@ int main(int argc, char *argv[]) {
             return 1;
         }
 
-        std::filesystem::path currentPath = std::filesystem::current_path();
+        fs::path currentPath = fs::current_path();
 
         //check whether there exists a ".aperture" folder, if none exist create a new one
         if(!doesApertureFolderExist()) {
@@ -68,7 +70,7 @@ int main(int argc, char *argv[]) {
         std::cout << "Reinitialized existing Aperture repository in " << currentPath << "\n";
         return 0;
     }else if(command == "add") {
-
+        std::cout << "Add selected" << std::endl;
     }
 
     return 0;
@@ -85,12 +87,12 @@ bool isValidCommand(const std::string &input, const std::array<std::string, 8> &
 }
 
 // Searches the current directory and its parents for an Aperture project.
-std::filesystem::path returnProjectRootFolderPath() {
-    std::filesystem::path currentPath = std::filesystem::current_path();
-    const std::filesystem::path rootPath = currentPath.std::filesystem::path::root_path();
+fs::path returnProjectRootFolderPath() {
+    fs::path currentPath = fs::current_path();
+    const fs::path rootPath = currentPath.fs::path::root_path();
 
     while(!doesFolderExistInCurrentDirectory(currentPath, ".aperture")) {
-        currentPath = currentPath.std::filesystem::path::parent_path();
+        currentPath = currentPath.fs::path::parent_path();
 
         if(currentPath == rootPath) {
             return {};
@@ -99,4 +101,3 @@ std::filesystem::path returnProjectRootFolderPath() {
 
     return currentPath;
 }
-

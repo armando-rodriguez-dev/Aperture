@@ -5,25 +5,27 @@
 
 #include "InitCommand.h"
 
-bool doesFileExistInCurrentDirectory(const std::filesystem::path &currentPath, const std::filesystem::path &fileName) {
-    std::filesystem::path targetPath = currentPath / fileName;
+namespace fs = std::filesystem;
+
+bool doesFileExistInCurrentDirectory(const fs::path &currentPath, const fs::path &fileName) {
+    fs::path targetPath = currentPath / fileName;
         
-    return std::filesystem::exists(targetPath);
+    return fs::exists(targetPath);
 }
 
-bool doesFolderExistInCurrentDirectory(const std::filesystem::path &currentPath, const std::filesystem::path &folderName) {
-    std::filesystem::path targetPath = currentPath / folderName;
+bool doesFolderExistInCurrentDirectory(const fs::path &currentPath, const fs::path &folderName) {
+    fs::path targetPath = currentPath / folderName;
 
-    return std::filesystem::is_directory(targetPath);
+    return fs::is_directory(targetPath);
 }
 
 bool doesApertureFolderExist() {
-    std::filesystem::path currentWorkingDirectory = std::filesystem::current_path();
+    fs::path currentWorkingDirectory = fs::current_path();
 
     return doesFolderExistInCurrentDirectory(currentWorkingDirectory, ".aperture");
 }
 
-bool isCurrentApertureFolderValid(const std::filesystem::path &currentPath) {
+bool isCurrentApertureFolderValid(const fs::path &currentPath) {
     const bool missingRequiredRootFiles =
         !doesFileExistInCurrentDirectory(currentPath, "COMMIT_EDITMSG") ||
         !doesFileExistInCurrentDirectory(currentPath, "HEAD") ||
@@ -43,8 +45,8 @@ bool isCurrentApertureFolderValid(const std::filesystem::path &currentPath) {
     }
 
     // Check for required subfolders and files in folders
-    const std::filesystem::path refsFolderPath = currentPath / std::filesystem::path("refs");
-    const std::filesystem::path logsFolderPath = currentPath / std::filesystem::path("logs");
+    const fs::path refsFolderPath = currentPath / fs::path("refs");
+    const fs::path logsFolderPath = currentPath / fs::path("logs");
 
     const bool missingHeadsSubfolder =
         !doesFolderExistInCurrentDirectory(refsFolderPath, "heads");
@@ -59,59 +61,59 @@ bool isCurrentApertureFolderValid(const std::filesystem::path &currentPath) {
     return true;
 }
 
-void createApertureDirectory(const std::filesystem::path &currentWorkingDirectory) {
-    std::filesystem::path apertureRoot = currentWorkingDirectory / ".aperture";     //folder
+void createApertureDirectory(const fs::path &currentWorkingDirectory) {
+    fs::path apertureRoot = currentWorkingDirectory / ".aperture";     //folder
 
-    std::filesystem::path headFileInApertureRoot = apertureRoot / "HEAD";           //file
-    std::filesystem::path indexFile = apertureRoot / "index";                       //file
+    fs::path headFileInApertureRoot = apertureRoot / "HEAD";           //file
+    fs::path indexFile = apertureRoot / "index";                       //file
 
-    std::filesystem::path logsFolder = apertureRoot / "logs";                       //folder
-    std::filesystem::path headFileInLogsFolder = logsFolder / "HEAD";               //file
+    fs::path logsFolder = apertureRoot / "logs";                       //folder
+    fs::path headFileInLogsFolder = logsFolder / "HEAD";               //file
 
-    std::filesystem::path objectsFolder = apertureRoot / "objects";                 //folder
-    std::filesystem::path refsFolder = apertureRoot / "refs";                       //folder
-    std::filesystem::path headsFolderInRefs = refsFolder / "heads";                 //folder
+    fs::path objectsFolder = apertureRoot / "objects";                 //folder
+    fs::path refsFolder = apertureRoot / "refs";                       //folder
+    fs::path headsFolderInRefs = refsFolder / "heads";                 //folder
 
-    std::filesystem::create_directory(apertureRoot);
-    std::filesystem::create_directory(logsFolder);
-    std::filesystem::create_directory(objectsFolder);
-    std::filesystem::create_directory(refsFolder);
-    std::filesystem::create_directory(headsFolderInRefs);
+    fs::create_directory(apertureRoot);
+    fs::create_directory(logsFolder);
+    fs::create_directory(objectsFolder);
+    fs::create_directory(refsFolder);
+    fs::create_directory(headsFolderInRefs);
 
     std::ofstream{headFileInApertureRoot};
     std::ofstream{indexFile};
     std::ofstream{headFileInLogsFolder};
 }
 
-void reinitializeApertureDirectory(const std::filesystem::path &currentWorkingDirectory) {
+void reinitializeApertureDirectory(const fs::path &currentWorkingDirectory) {
     //check the folders and files and create whichever ones ar missing.
-    std::filesystem::path apertureRoot = currentWorkingDirectory / ".aperture";     //folder
+    fs::path apertureRoot = currentWorkingDirectory / ".aperture";     //folder
 
-    std::filesystem::path headFileInApertureRoot = apertureRoot / "HEAD";           //file
-    std::filesystem::path indexFile = apertureRoot / "index";                       //file
+    fs::path headFileInApertureRoot = apertureRoot / "HEAD";           //file
+    fs::path indexFile = apertureRoot / "index";                       //file
 
-    std::filesystem::path logsFolder = apertureRoot / "logs";                       //folder
-    std::filesystem::path headFileInLogsFolder = logsFolder / "HEAD";               //file
+    fs::path logsFolder = apertureRoot / "logs";                       //folder
+    fs::path headFileInLogsFolder = logsFolder / "HEAD";               //file
 
-    std::filesystem::path objectsFolder = apertureRoot / "objects";                 //folder
-    std::filesystem::path refsFolder = apertureRoot / "refs";                       //folder
-    std::filesystem::path headsFolderInRefs = refsFolder / "heads";                 //folder
+    fs::path objectsFolder = apertureRoot / "objects";                 //folder
+    fs::path refsFolder = apertureRoot / "refs";                       //folder
+    fs::path headsFolderInRefs = refsFolder / "heads";                 //folder
 
     //do folders exist
     if(!doesFolderExistInCurrentDirectory(apertureRoot, "logs")) {
-        std::filesystem::create_directory(logsFolder);
+        fs::create_directory(logsFolder);
     }
 
     if(!doesFolderExistInCurrentDirectory(apertureRoot, "objects")) {
-        std::filesystem::create_directory(objectsFolder);
+        fs::create_directory(objectsFolder);
     }
 
     if(!doesFolderExistInCurrentDirectory(apertureRoot, "refs")) {
-        std::filesystem::create_directory(refsFolder);
+        fs::create_directory(refsFolder);
     }
 
     if(!doesFolderExistInCurrentDirectory(refsFolder, "heads")) {
-        std::filesystem::create_directory(headsFolderInRefs);
+        fs::create_directory(headsFolderInRefs);
     }
 
     //do files exist
