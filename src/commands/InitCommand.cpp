@@ -1,6 +1,4 @@
 #include <filesystem>
-#include <string>
-#include <iostream>
 #include <fstream>
 
 #include "InitCommand.h"
@@ -8,19 +6,19 @@
 namespace fs = std::filesystem;
 
 bool doesFileExistInCurrentDirectory(const fs::path &currentPath, const fs::path &fileName) {
-    fs::path targetPath = currentPath / fileName;
+    const fs::path targetPath = currentPath / fileName;
         
     return fs::exists(targetPath);
 }
 
 bool doesFolderExistInCurrentDirectory(const fs::path &currentPath, const fs::path &folderName) {
-    fs::path targetPath = currentPath / folderName;
+    const fs::path targetPath = currentPath / folderName;
 
     return fs::is_directory(targetPath);
 }
 
 bool doesApertureFolderExist() {
-    fs::path currentWorkingDirectory = fs::current_path();
+    const fs::path currentWorkingDirectory = fs::current_path();
 
     return doesFolderExistInCurrentDirectory(currentWorkingDirectory, ".aperture");
 }
@@ -80,9 +78,13 @@ void createApertureDirectory(const fs::path &currentWorkingDirectory) {
     fs::create_directory(refsFolder);
     fs::create_directory(headsFolderInRefs);
 
-    std::ofstream{headFileInApertureRoot};
-    std::ofstream{indexFile};
-    std::ofstream{headFileInLogsFolder};
+    std::ofstream Head_File(headFileInApertureRoot);
+    std::ofstream Index_File(indexFile);
+    std::ofstream Head_File_In_Log(headFileInLogsFolder);
+
+    Head_File.close();
+    Index_File.close();
+    Head_File_In_Log.close();
 }
 
 void reinitializeApertureDirectory(const fs::path &currentWorkingDirectory) {
@@ -128,4 +130,4 @@ void reinitializeApertureDirectory(const fs::path &currentWorkingDirectory) {
     if(!doesFileExistInCurrentDirectory(logsFolder, "HEAD")) {
         std::ofstream{headFileInLogsFolder};
     }
-}   
+}

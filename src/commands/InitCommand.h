@@ -24,7 +24,7 @@ void reinitializeApertureDirectory(const fs::path &currentWorkingDirectory);
     ├── logs/
     │   └── HEAD             (text file)
     ├── objects/
-        └── stores the objects the were compressed
+        └── stores the compressed objects
     └── refs/
         └── heads/
             └── stores the hashes of the heads of each of the 

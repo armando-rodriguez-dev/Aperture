@@ -8,8 +8,8 @@
 namespace fs = std::filesystem;
 
 //Function Prototypes
-bool isValidCommand(const std::string &input, const std::array<std::string, 8> &command);
-fs::path returnProjectRootFolderPath();
+static bool isValidCommand(const std::string &input, const std::array<std::string, 8> &command);
+static fs::path returnProjectRootFolderPath();
 
 const std::array<std::string, 8> COMMANDS = {
     "init",
@@ -23,7 +23,7 @@ const std::array<std::string, 8> COMMANDS = {
 };
 
 
-int main(int argc, char *argv[]) {
+int main(const int argc, char *argv[]) {
     //Not Enough Arguments
     if(argc <= 1) {
         std::cerr
@@ -34,7 +34,7 @@ int main(int argc, char *argv[]) {
         return 1;
     }
 
-    std::string command = argv[1];
+    const std::string command = argv[1];
 
     //Invalid Command
     if(!isValidCommand(command, COMMANDS)) {
@@ -53,7 +53,7 @@ int main(int argc, char *argv[]) {
             return 1;
         }
 
-        fs::path currentPath = fs::current_path();
+        const fs::path currentPath = fs::current_path();
 
         //check whether there exists a ".aperture" folder, if none exist create a new one
         if(!doesApertureFolderExist()) {
@@ -76,7 +76,7 @@ int main(int argc, char *argv[]) {
     return 0;
 }
 
-bool isValidCommand(const std::string &input, const std::array<std::string, 8> &commands) { 
+static bool isValidCommand(const std::string &input, const std::array<std::string, 8> &commands) {
     for(std::size_t i = 0; i < commands.size(); i++) {
         if(input == commands[i]) {
             return true;
@@ -87,7 +87,7 @@ bool isValidCommand(const std::string &input, const std::array<std::string, 8> &
 }
 
 // Searches the current directory and its parents for an Aperture project.
-fs::path returnProjectRootFolderPath() {
+static fs::path returnProjectRootFolderPath() {
     fs::path currentPath = fs::current_path();
     const fs::path rootPath = currentPath.fs::path::root_path();
 

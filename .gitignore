@@ -3,3 +3,4 @@
 *.idea
 aperture
 build
+cmake-build-debug
