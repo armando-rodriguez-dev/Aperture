@@ -3,7 +3,8 @@
 #include <array>
 #include <filesystem>
 
-#include "commands/InitCommand.h"
+#include "InitCommand.h"
+#include "Crypto.h"
 
 namespace fs = std::filesystem;
 

@@ -4,6 +4,7 @@ project(Aperture)
 add_executable(aperture
     src/main.cpp
     src/commands/InitCommand.cpp
+    src/core/Crypto.cpp
 )
 
 target_include_directories(aperture PRIVATE
