@@ -77,8 +77,8 @@ int main(const int argc, char *argv[]) {
 }
 
 static bool isValidCommand(const std::string &input, const std::array<std::string, 8> &commands) {
-    for(std::size_t i = 0; i < commands.size(); i++) {
-        if(input == commands[i]) {
+    for(const std::string &command : commands) {
+        if(input == command) {
             return true;
         }
     }
