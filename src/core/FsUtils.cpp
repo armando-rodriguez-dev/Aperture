@@ -1,0 +1,61 @@
+#include <botan/compression.h>
+#include <iostream>
+#include <filesystem>
+#include <format>
+#include <fstream>
+#include <string>
+#include <fstream>
+
+#include "FsUtils.h"
+
+void compressFile(const fs::path &compressingTargetPath, const fs::path &binaryFilePath) {
+    //Open the file in binary reading mode
+    std::ifstream compressingFileTarget(compressingTargetPath,std::ios::binary | std::ios::in);
+    //Open binary file to write compressed bytes to
+    std::ofstream writeToBinaryFile;
+    //create compression algorithm
+    std::unique_ptr<Botan::Compression_Algorithm> zlibCompress(Botan::Compression_Algorithm::create("zlib"));
+    //Buffer to store chunks of files being read
+    Botan::secure_vector<uint8_t> buffer(65535);
+
+    writeToBinaryFile.open(binaryFilePath, std::ios::binary | std::ios::out);
+
+    //Initialize compression engine
+    zlibCompress->start(9);
+
+    if (!compressingFileTarget.is_open()) {
+        throw std::runtime_error(std::format("Failed to open file: {}", compressingTargetPath.string()));
+    }
+
+    // While you can read bytes from the file
+    while (compressingFileTarget.good()) {
+        buffer.resize(65535);
+
+        //Read from the file and into the buffer
+        compressingFileTarget.read(reinterpret_cast<char *>(buffer.data()), buffer.size());
+
+        //If buffer is not full
+        if (compressingFileTarget.gcount() < 65535) {
+            //Resize buffer to size of characters read
+            buffer.resize(compressingFileTarget.gcount());
+
+            //Compress remaining bytes and finish
+            zlibCompress->finish(buffer);
+
+            //Write compressed bytes to binary file
+            writeToBinaryFile.write(reinterpret_cast<char *>(buffer.data()), buffer.size());
+            break;
+        }
+
+        //Compress bytes in buffer
+        zlibCompress->update(buffer);
+
+        //Write compressed bytes to binary file
+        writeToBinaryFile.write(reinterpret_cast<char *>(buffer.data()), buffer.size());
+    }
+    // //Compress remaining bytes and finish
+    // zlibCompress->finish(buffer);
+    //
+    // //Write compressed bytes to binary file
+    // writeToBinaryFile.write(reinterpret_cast<char *>(buffer.data()), buffer.size());
+}

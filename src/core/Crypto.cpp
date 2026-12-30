@@ -1,11 +1,11 @@
-#include "Crypto.h"
-
 #include <botan/hash.h>
 #include <botan/hex.h>
 #include <filesystem>
 #include <format>
 #include <fstream>
 #include <string>
+
+#include "Crypto.h"
 
 namespace fs = std::filesystem;
 
@@ -17,13 +17,11 @@ std::string hashFileSHA256(const std::filesystem::path &filePath) {
     }
 
     std::unique_ptr<Botan::HashFunction> hash1(Botan::HashFunction::create("SHA-256"));
-    std::vector<uint8_t> buffer(65536);
+    std::vector<uint8_t> buffer(4096);
 
     while(targetFile.good()) {
         targetFile.read(reinterpret_cast<char*>(buffer.data()), buffer.size());
-
         size_t readCount = targetFile.gcount();
-
         hash1->update(buffer.data(), readCount);
     }
 

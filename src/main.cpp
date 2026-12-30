@@ -5,6 +5,7 @@
 
 #include "InitCommand.h"
 #include "Crypto.h"
+#include "FsUtils.h"
 
 namespace fs = std::filesystem;
 
@@ -71,7 +72,7 @@ int main(const int argc, char *argv[]) {
         std::cout << "Reinitialized existing Aperture repository in " << currentPath << "\n";
         return 0;
     }else if(command == "add") {
-        std::cout << "Add selected" << std::endl;
+        std::cout << "Add selected, testing file compression currently" << std::endl;
     }
 
     return 0;
