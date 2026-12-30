@@ -6,15 +6,23 @@
 
 namespace fs = std::filesystem;
 
-void createBinaryFile(const fs::path &targetFileDirectory, const std::string &binaryFileName);
+/** Create an empty file
+ * @param targetDirectory Directory of where to create binary file
+ * @param fileName Name of file being created
+ */
+void createFile(const fs::path &targetDirectory, const std::string &fileName);
 
-/** Creates a compressed binary file of a file input
+/** Creates a compressed binary file
  * @param compressingTargetPath File which will be compressed
  * @param binaryFilePath existing file to write compressed binary to
  */
 void compressFile(const fs::path &compressingTargetPath, const fs::path &binaryFilePath);
 
-void decompressFile(const fs::path &targetFile, const std::string &fileHash);
+/** Decompresses a compressed binary file
+ * @param targetFile File being decompressed
+ * @param decompressedOutputFile Output of decompressed binary
+ */
+void decompressFile(const fs::path &targetFile, const fs::path &decompressedOutputFile);
 
 #endif
 

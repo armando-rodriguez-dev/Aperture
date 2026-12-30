@@ -73,6 +73,7 @@ int main(const int argc, char *argv[]) {
         return 0;
     }else if(command == "add") {
         std::cout << "Add selected, testing file compression currently" << std::endl;
+
     }
 
     return 0;
@@ -99,7 +100,7 @@ static fs::path returnProjectRootFolderPath() {
         if(currentPath == rootPath) {
             return {};
         }
-    }   
+    }
 
     return currentPath;
 }

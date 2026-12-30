@@ -53,9 +53,54 @@ void compressFile(const fs::path &compressingTargetPath, const fs::path &binaryF
         //Write compressed bytes to binary file
         writeToBinaryFile.write(reinterpret_cast<char *>(buffer.data()), buffer.size());
     }
-    // //Compress remaining bytes and finish
-    // zlibCompress->finish(buffer);
-    //
-    // //Write compressed bytes to binary file
-    // writeToBinaryFile.write(reinterpret_cast<char *>(buffer.data()), buffer.size());
+}
+
+void decompressFile(const fs::path &compressedTargetFile, const fs::path &decompressedOutputFile) {
+    //Open the compressed file in binary reading mode
+    std::ifstream compressedFile(compressedTargetFile,std::ios::binary | std::ios::in);
+
+    //Open binary file to write decompressed bytes to
+    std::ofstream outputFile;
+    outputFile.open(decompressedOutputFile, std::ios::binary | std::ios::out);
+
+    //create decompression algorithm
+    std::unique_ptr<Botan::Decompression_Algorithm>zlibDecompress(Botan::Decompression_Algorithm::create("zlib"));
+
+    //Buffer to store chunks of files being read
+    Botan::secure_vector<uint8_t> buffer(65535);
+
+    //Initialize decompression engine
+    zlibDecompress->start();
+
+    if (!compressedFile.is_open()) {
+        throw std::runtime_error(std::format("Failed to open file: {}", compressedTargetFile.string()));
+    }
+
+    //While reading is valid
+    while (compressedFile.good()) {
+        buffer.resize(65535);
+
+        //Read from file and into buffer
+        compressedFile.read(reinterpret_cast<char *>(buffer.data()), buffer.size());
+
+        //If buffer is not full
+        if (compressedFile.gcount() < 65535) {
+            //Resize buffer to size of characters read
+            buffer.resize(compressedFile.gcount());
+
+            //Decompress remaining bytes and finish
+            zlibDecompress->finish(buffer);
+
+            //Write decompressed bytes to binary file
+            outputFile.write(reinterpret_cast<char *>(buffer.data()), buffer.size());
+            break;
+        }
+
+        //Decompress bytes in buffer
+        zlibDecompress->update(buffer);
+
+        //Write decompressed bytes to output file
+        outputFile.write(reinterpret_cast<char *>(buffer.data()), buffer.size());
+
+    }
 }
