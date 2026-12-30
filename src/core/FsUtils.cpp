@@ -7,6 +7,29 @@
 #include <fstream>
 
 #include "FsUtils.h"
+#include "InitCommand.h"
+
+fs::path returnProjectRootFolderPath() {
+    fs::path currentPath = fs::current_path();
+    const fs::path rootPath = currentPath.fs::path::root_path();
+
+    while(!doesFolderExistInCurrentDirectory(currentPath, ".aperture")) {
+        currentPath = currentPath.fs::path::parent_path();
+
+        if(currentPath == rootPath) {
+            return {};
+        }
+    }
+
+    return currentPath;
+}
+
+void createFile(const fs::path &targetDirectory, const std::string &fileName) {
+    const fs::path newFilePath = targetDirectory / fs::path(fileName);
+    std::ofstream createFile(newFilePath);
+    createFile.close();
+}
+
 
 void compressFile(const fs::path &compressingTargetPath, const fs::path &binaryFilePath) {
     //Open the file in binary reading mode
@@ -101,6 +124,5 @@ void decompressFile(const fs::path &compressedTargetFile, const fs::path &decomp
 
         //Write decompressed bytes to output file
         outputFile.write(reinterpret_cast<char *>(buffer.data()), buffer.size());
-
     }
 }

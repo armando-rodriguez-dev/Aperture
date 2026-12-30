@@ -11,7 +11,6 @@ namespace fs = std::filesystem;
 
 //Function Prototypes
 static bool isValidCommand(const std::string &input, const std::array<std::string, 8> &command);
-static fs::path returnProjectRootFolderPath();
 
 const std::array<std::string, 8> COMMANDS = {
     "init",
@@ -73,7 +72,6 @@ int main(const int argc, char *argv[]) {
         return 0;
     }else if(command == "add") {
         std::cout << "Add selected, testing file compression currently" << std::endl;
-
     }
 
     return 0;
@@ -87,20 +85,4 @@ static bool isValidCommand(const std::string &input, const std::array<std::strin
     }
 
     return false;
-}
-
-// Searches the current directory and its parents for an Aperture project.
-static fs::path returnProjectRootFolderPath() {
-    fs::path currentPath = fs::current_path();
-    const fs::path rootPath = currentPath.fs::path::root_path();
-
-    while(!doesFolderExistInCurrentDirectory(currentPath, ".aperture")) {
-        currentPath = currentPath.fs::path::parent_path();
-
-        if(currentPath == rootPath) {
-            return {};
-        }
-    }
-
-    return currentPath;
 }

@@ -6,6 +6,11 @@
 
 namespace fs = std::filesystem;
 
+/** Find the root folder with .aperture
+ * @return path of project root folder
+ */
+fs::path returnProjectRootFolderPath();
+
 /** Create an empty file
  * @param targetDirectory Directory of where to create binary file
  * @param fileName Name of file being created
