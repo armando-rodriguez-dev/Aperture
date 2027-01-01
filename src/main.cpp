@@ -4,7 +4,7 @@
 #include <filesystem>
 
 #include "InitCommand.h"
-#include "Crypto.h"
+#include "AddCommand.h"
 #include "FsUtils.h"
 
 namespace fs = std::filesystem;
@@ -24,14 +24,13 @@ const std::array<std::string, 8> COMMANDS = {
 };
 
 
-int main(const int argc, char *argv[]) {
+int main(const int argc, char **argv) {
     //Not Enough Arguments
     if(argc <= 1) {
         std::cerr
             << "error: no commands provided\n"
             << "Usage: aperture <command> [arguments]\n"
             << "Run 'aperture help' for more information\n";
-
         return 1;
     }
 
@@ -44,10 +43,11 @@ int main(const int argc, char *argv[]) {
             << argv[1]
             << "' is not a valid aperture command\n"
             << "Run 'aperture help' to see available commands\n";
-        
-          return 1;
+
+        return 1;
     }
 
+    //Init and Help do not required .aperture to exist
     if(command == "init") {
         if(argc > 2) {
             std::cerr << "usage: aperture init \n";
@@ -66,15 +66,25 @@ int main(const int argc, char *argv[]) {
         //check whether the folder is valid, if not valid then reinitialize the folder
         if(!isCurrentApertureFolderValid(currentPath)) {
             reinitializeApertureDirectory(currentPath);
-        } 
+        }
 
         std::cout << "Reinitialized existing Aperture repository in " << currentPath << "\n";
         return 0;
-    }else if(command == "add") {
-        std::cout << "Add selected, testing file compression currently" << std::endl;
     }
 
-    return 0;
+    //All commands which require .aperture
+    try {
+        fs::path rootFolder = returnProjectRootFolderPath();
+
+        if(command == "add") {
+            runAddCommand(argc, argv);
+        }
+
+        return 0;
+    }catch (const std::runtime_error &e) {
+        std::cerr << e.what() << "\n";
+        return 128;
+    }
 }
 
 static bool isValidCommand(const std::string &input, const std::array<std::string, 8> &commands) {
@@ -83,6 +93,5 @@ static bool isValidCommand(const std::string &input, const std::array<std::strin
             return true;
         }
     }
-
     return false;
 }

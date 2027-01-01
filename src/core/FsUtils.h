@@ -2,6 +2,7 @@
 #define FS_UTILS_H
 
 #include <string>
+#include <fstream>
 #include <filesystem>
 
 namespace fs = std::filesystem;

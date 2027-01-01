@@ -16,11 +16,13 @@ fs::path returnProjectRootFolderPath() {
     while(!doesFolderExistInCurrentDirectory(currentPath, ".aperture")) {
         currentPath = currentPath.fs::path::parent_path();
 
+        //No aperture directory exists
         if(currentPath == rootPath) {
-            return {};
+            throw std::runtime_error(
+                "fatal: not an aperture repository (or any of the parent directories): .aperture"
+            );
         }
     }
-
     return currentPath;
 }
 
