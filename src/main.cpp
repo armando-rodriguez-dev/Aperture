@@ -49,27 +49,7 @@ int main(const int argc, char **argv) {
 
     //Init and Help do not required .aperture to exist
     if(command == "init") {
-        if(argc > 2) {
-            std::cerr << "usage: aperture init \n";
-            return 1;
-        }
-
-        const fs::path currentPath = fs::current_path();
-
-        //check whether there exists a ".aperture" folder, if none exist create a new one
-        if(!doesApertureFolderExist()) {
-            createApertureDirectory(currentPath);
-            std::cout << "Initialized empty Aperture repository in " << currentPath << "\n";
-            return 0;
-        }
-
-        //check whether the folder is valid, if not valid then reinitialize the folder
-        if(!isCurrentApertureFolderValid(currentPath)) {
-            reinitializeApertureDirectory(currentPath);
-        }
-
-        std::cout << "Reinitialized existing Aperture repository in " << currentPath << "\n";
-        return 0;
+        runInitCommand(argc);
     }
 
     //All commands which require .aperture

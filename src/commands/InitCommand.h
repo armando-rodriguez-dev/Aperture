@@ -6,6 +6,8 @@
 
 namespace fs = std::filesystem;
 
+void runInitCommand(const int &argc);
+
 bool doesApertureFolderExist();
 
 bool doesFileExistInCurrentDirectory(const fs::path &currentPath, const fs::path &fileName);

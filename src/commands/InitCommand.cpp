@@ -1,9 +1,32 @@
 #include <filesystem>
 #include <fstream>
+#include <iostream>
 
 #include "InitCommand.h"
 
 namespace fs = std::filesystem;
+
+void runInitCommand(const int &argc) {
+    if(argc > 2) {
+        std::cerr << "usage: aperture init \n";
+        return;
+    }
+
+    const fs::path currentPath = fs::current_path();
+
+    //check whether there exists a ".aperture" folder, if none exist create a new one
+    if(!doesApertureFolderExist()) {
+        createApertureDirectory(currentPath);
+        std::cout << "Initialized empty Aperture repository in " << currentPath << "\n";
+        return;
+    }
+
+    //Check whether existing .aperture folder is valid, if not then reinitialize .aperture
+    if(!isCurrentApertureFolderValid(currentPath)) {
+        reinitializeApertureDirectory(currentPath);
+        std::cout << "Reinitialized existing Aperture repository in " << currentPath << "\n";
+    }
+}
 
 bool doesFileExistInCurrentDirectory(const fs::path &currentPath, const fs::path &fileName) {
     const fs::path targetPath = currentPath / fileName;
